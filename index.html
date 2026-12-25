@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unique Archives Atelier — Ergin Kaplan</title>
+<meta name="description" content="The public index of programs and archives by Ergin Kaplan.">
+<meta name="author" content="Ergin Kaplan">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,480;6..72,560&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090b10;
+    --ink: #e7e4dc;
+    --muted: #9a958b;
+    --line: rgba(231, 228, 220, 0.12);
+    --brass: #c6a36a;
+    --card: rgba(14, 17, 24, 0.72);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    background: var(--bg);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  canvas#field {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .veil {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(1200px 700px at 70% -10%, rgba(198, 163, 106, 0.08), transparent 55%),
+      linear-gradient(180deg, rgba(9, 11, 16, 0.2), rgba(9, 11, 16, 0.78));
+  }
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px 40px;
+    align-items: end;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+  }
+  .mark {
+    margin: 0 0 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--brass);
+  }
+  h1 {
+    margin: 0;
+    font-family: Newsreader, serif;
+    font-weight: 480;
+    font-size: clamp(40px, 6vw, 68px);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+  .lede {
+    margin: 14px 0 0;
+    max-width: 46ch;
+    color: var(--muted);
+  }
+  .count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .count b {
+    display: block;
+    font-family: Newsreader, serif;
+    font-size: 42px;
+    font-weight: 480;
+    color: var(--ink);
+  }
+  .count span { color: var(--muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0 8px;
+  }
+  input[type="search"] {
+    flex: 1 1 240px;
+    background: rgba(9, 11, 16, 0.55);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: inherit;
+    outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--brass); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button.chip {
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  button.chip[aria-pressed="true"] {
+    color: #1a140c;
+    background: var(--brass);
+    border-color: var(--brass);
+  }
+  ul.grid {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  li a.card {
+    display: flex;
+    flex-direction: column;
+    min-height: 168px;
+    height: 100%;
+    padding: 16px 16px 14px;
+    text-decoration: none;
+    color: inherit;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+    content-visibility: auto;
+    contain-intrinsic-size: 180px;
+  }
+  li a.card:hover, li a.card:focus-visible {
+    border-color: rgba(198, 163, 106, 0.7);
+    outline: none;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h2 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  p.blurb { margin: 0; color: #c9c4ba; flex: 1; }
+  .go { margin-top: 14px; color: var(--brass); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .empty { color: var(--muted); padding: 28px 0; }
+  footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer a { color: var(--ink); }
+  @media (max-width: 720px) {
+    header { grid-template-columns: 1fr; }
+    .count { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    canvas#field { display: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<main>
+  <header>
+    <div>
+      <p class="mark">Ergin Kaplan</p>
+      <h1>Unique Archives Atelier</h1>
+      <p class="lede">A working index of original programs and archives. Add a record, keep the link, and the room scales past a hundred without changing shape.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <b id="shown">0</b>
+      <span id="shown-label">on record</span>
+    </div>
+  </header>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search name, note, or language" autocomplete="off" aria-label="Search the index">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by language"></div>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <p class="empty" id="empty" hidden>Nothing matches that cut.</p>
+  <footer>
+    <span>© 2026 Ergin Kaplan. Unique Archives Atelier.</span>
+    <a href="https://github.com/eerrgin/unique-archives-atelier">Source</a>
+  </footer>
+</main>
+<script>
+const ARCHIVES = [
+  {
+    name: "link-guard",
+    lang: "JavaScript",
+    kind: "CLI",
+    note: "Broken links, redirect chains, and slow responses, caught before release.",
+    href: "https://github.com/eerrgin/link-guard"
+  },
+  {
+    name: "ktrace-zero",
+    lang: "Rust",
+    kind: "Systems",
+    note: "eBPF sock_ops ring buffer, a cache-line RTT histogram, and an io_uring writer.",
+    href: "https://github.com/eerrgin/ktrace-zero"
+  },
+  {
+    name: "GreySignal",
+    lang: "Python",
+    kind: "Security",
+    note: "Passive audit of HTTP security headers, with a small request footprint.",
+    href: "https://github.com/eerrgin/GreySignal"
+  },
+  {
+    name: "VeilCheck",
+    lang: "Python",
+    kind: "Security",
+    note: "Local-only scan for secret-like values and risky configuration. No network.",
+    href: "https://github.com/eerrgin/VeilCheck"
+  },
+  {
+    name: "MycelForge",
+    lang: "TypeScript",
+    kind: "Lab",
+    note: "Formulation and growth-protocol engine for a mycelium biomaterial bench.",
+    href: "https://github.com/eerrgin/mycelforge"
+  },
+  {
+    name: "Casebreaker",
+    lang: "HTML",
+    kind: "Lab",
+    note: "A detective-style examiner that questions an engineer about a failing system.",
+    href: "https://github.com/eerrgin/casebreaker"
+  },
+  {
+    name: "Tigerk",
+    lang: "Python",
+    kind: "Study",
+    note: "A neural network written from scratch in pure Python, for study rather than scale.",
+    href: "https://github.com/eerrgin/Tigerk"
+  },
+  {
+    name: "DJ Lab",
+    lang: "JavaScript",
+    kind: "Audio",
+    note: "A browser desk that synthesizes its own audio. Nothing recorded, nothing licensed in.",
+    href: "https://github.com/eerrgin/ergin-dj-lab"
+  }
+];
+
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+const shown = document.getElementById("shown");
+const q = document.getElementById("q");
+const chips = document.getElementById("chips");
+let lang = "All";
+
+function languages() {
+  return ["All", ...new Set(ARCHIVES.map((item) => item.lang))];
+}
+
+function paintChips() {
+  chips.replaceChildren();
+  for (const name of languages()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", String(name === lang));
+    button.addEventListener("click", () => {
+      lang = name;
+      paintChips();
+      paint();
+    });
+    chips.appendChild(button);
+  }
+}
+
+function matches(item) {
+  if (lang !== "All" && item.lang !== lang) return false;
+  const needle = q.value.trim().toLowerCase();
+  if (!needle) return true;
+  return (item.name + " " + item.note + " " + item.lang + " " + item.kind).toLowerCase().includes(needle);
+}
+
+function paint() {
+  const rows = ARCHIVES.filter(matches);
+  shown.textContent = String(rows.length);
+  grid.replaceChildren();
+  empty.hidden = rows.length !== 0;
+  for (const item of rows) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = item.href;
+    a.target = "_blank";
+    a.rel = "noreferrer";
+    a.innerHTML =
+      '<div class="meta"><span></span><span></span></div>' +
+      "<h2></h2><p class=\"blurb\"></p><div class=\"go\">Open archive</div>";
+    a.querySelector(".meta span").textContent = item.lang;
+    a.querySelector(".meta span:last-child").textContent = item.kind;
+    a.querySelector("h2").textContent = item.name;
+    a.querySelector(".blurb").textContent = item.note;
+    li.appendChild(a);
+    grid.appendChild(li);
+  }
+}
+
+q.addEventListener("input", paint);
+paintChips();
+paint();
+
+const canvas = document.getElementById("field");
+const ctx = canvas.getContext("2d", { alpha: true });
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let w = 0;
+let h = 0;
+let dpr = 1;
+let tick = 0;
+let px = 0.62;
+let py = 0.28;
+const nodes = Array.from({ length: 54 }, (_, i) => ({
+  ax: (i * 47) % 1000 / 1000,
+  ay: (i * 83) % 1000 / 1000,
+  sp: 0.15 + (i % 7) * 0.03,
+  ph: i * 0.7
+}));
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  w = innerWidth;
+  h = innerHeight;
+  canvas.width = Math.floor(w * dpr);
+  canvas.height = Math.floor(h * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function frame() {
+  if (!reduced) requestAnimationFrame(frame);
+  tick += 0.0045;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = "rgba(231,228,220,0.045)";
+  ctx.lineWidth = 1;
+  const drift = tick * 18;
+  for (let y = -40; y < h + 40; y += 48) {
+    ctx.beginPath();
+    ctx.moveTo(0, y + (drift % 48));
+    ctx.lineTo(w, y + (drift % 48));
+    ctx.stroke();
+  }
+  const points = nodes.map((node) => {
+    const x = ((node.ax + Math.sin(tick * node.sp + node.ph) * 0.035 + (px - 0.5) * 0.02) % 1) * w;
+    const y = ((node.ay + Math.cos(tick * node.sp * 0.8 + node.ph) * 0.03 + (py - 0.5) * 0.015) % 1) * h;
+    return [x < 0 ? x + w : x, y < 0 ? y + h : y];
+  });
+  ctx.strokeStyle = "rgba(198,163,106,0.16)";
+  for (let i = 0; i < points.length; i++) {
+    for (let j = i + 1; j < points.length; j++) {
+      const dx = points[i][0] - points[j][0];
+      const dy = points[i][1] - points[j][1];
+      if (dx * dx + dy * dy < 150 * 150) {
+        ctx.beginPath();
+        ctx.moveTo(points[i][0], points[i][1]);
+        ctx.lineTo(points[j][0], points[j][1]);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.fillStyle = "rgba(231,228,220,0.55)";
+  for (const [x, y] of points) {
+    ctx.fillRect(x, y, 1.4, 1.4);
+  }
+}
+
+addEventListener("resize", resize);
+addEventListener("pointermove", (event) => {
+  px = event.clientX / Math.max(w, 1);
+  py = event.clientY / Math.max(h, 1);
+}, { passive: true });
+resize();
+if (!reduced) requestAnimationFrame(frame);
+else frame();
+</script>
+</body>
+</html>
