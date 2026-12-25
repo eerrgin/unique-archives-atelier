@@ -4,187 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unique Archives Atelier — Ergin Kaplan</title>
-<meta name="description" content="The public index of programs and archives by Ergin Kaplan.">
+<meta name="description" content="The public index of original programs and archives by Ergin Kaplan.">
 <meta name="author" content="Ergin Kaplan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,480;6..72,560&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@340;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #090b10;
-    --ink: #e7e4dc;
-    --muted: #9a958b;
-    --line: rgba(231, 228, 220, 0.12);
-    --brass: #c6a36a;
-    --card: rgba(14, 17, 24, 0.72);
+    --void: #07080c;
+    --ink: #f4f1ea;
+    --dim: #9b968c;
+    --line: rgba(244, 241, 234, 0.14);
+    --hot: #ff4d1c;
+    --hot-dim: rgba(255, 77, 28, 0.16);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
+  html, body { margin: 0; background: var(--void); color: var(--ink); }
   body {
-    color: var(--ink);
-    font-family: "IBM Plex Sans", sans-serif;
-    background: var(--bg);
-    font-size: 15px;
-    line-height: 1.5;
+    font-family: Outfit, sans-serif;
+    font-weight: 340;
+    min-height: 100%;
   }
-  canvas#field {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .veil {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+  canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .scrim {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
     background:
-      radial-gradient(1200px 700px at 70% -10%, rgba(198, 163, 106, 0.08), transparent 55%),
-      linear-gradient(180deg, rgba(9, 11, 16, 0.2), rgba(9, 11, 16, 0.78));
+      radial-gradient(900px 520px at 80% 0%, rgba(255, 77, 28, 0.16), transparent 60%),
+      linear-gradient(90deg, rgba(7, 8, 12, 0.88) 0%, rgba(7, 8, 12, 0.55) 48%, rgba(7, 8, 12, 0.78) 100%);
   }
-  main {
-    position: relative;
-    z-index: 2;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-  header {
+  .shell {
+    position: relative; z-index: 2;
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px 40px;
-    align-items: end;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 28px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+    min-height: 100vh;
   }
-  .mark {
-    margin: 0 0 10px;
+  .stage { padding: 36px 40px 48px; display: flex; flex-direction: column; min-width: 0; }
+  .top {
+    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
+    letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; color: var(--dim);
+  }
+  .top b { color: var(--ink); font-weight: 500; }
+  h1 {
+    margin: 28px 0 0;
+    font-family: "Instrument Serif", serif;
+    font-weight: 400;
+    font-size: clamp(64px, 9vw, 124px);
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+  }
+  .kicker {
+    margin-top: 22px;
+    color: var(--hot);
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    font-size: 11px;
-    color: var(--brass);
-  }
-  h1 {
-    margin: 0;
-    font-family: Newsreader, serif;
-    font-weight: 480;
-    font-size: clamp(40px, 6vw, 68px);
-    letter-spacing: -0.03em;
-    line-height: 0.95;
-  }
-  .lede {
-    margin: 14px 0 0;
-    max-width: 46ch;
-    color: var(--muted);
-  }
-  .count {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .count b {
-    display: block;
-    font-family: Newsreader, serif;
-    font-size: 42px;
-    font-weight: 480;
-    color: var(--ink);
-  }
-  .count span { color: var(--muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-  .tools {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 22px 0 8px;
-  }
-  input[type="search"] {
-    flex: 1 1 240px;
-    background: rgba(9, 11, 16, 0.55);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 10px 16px;
-    font: inherit;
-    outline: none;
-  }
-  input[type="search"]:focus { border-color: var(--brass); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  button.chip {
-    font: inherit;
     font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    background: transparent;
+  }
+  .note {
+    max-width: 38ch;
+    margin: 16px 0 0;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.35;
+    color: #ddd8ce;
+  }
+  .actions { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  a.open, button.nav {
+    appearance: none;
     border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: none;
+    padding: 12px 16px;
     border-radius: 999px;
-    padding: 8px 12px;
     cursor: pointer;
   }
-  button.chip[aria-pressed="true"] {
-    color: #1a140c;
-    background: var(--brass);
-    border-color: var(--brass);
-  }
-  ul.grid {
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 12px;
-  }
-  li a.card {
-    display: flex;
-    flex-direction: column;
-    min-height: 168px;
-    height: 100%;
-    padding: 16px 16px 14px;
-    text-decoration: none;
-    color: inherit;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    backdrop-filter: blur(8px);
-    content-visibility: auto;
-    contain-intrinsic-size: 180px;
-  }
-  li a.card:hover, li a.card:focus-visible {
-    border-color: rgba(198, 163, 106, 0.7);
-    outline: none;
-  }
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  h2 {
-    margin: 12px 0 8px;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-  }
-  p.blurb { margin: 0; color: #c9c4ba; flex: 1; }
-  .go { margin-top: 14px; color: var(--brass); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .empty { color: var(--muted); padding: 28px 0; }
-  footer {
-    margin-top: 36px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
+  a.open { background: var(--ink); color: #111; border-color: var(--ink); font-weight: 500; }
+  a.open:hover { background: var(--hot); border-color: var(--hot); color: white; }
+  button.nav:hover, button.nav:focus-visible, a.open:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+  .foot {
+    margin-top: auto;
+    padding-top: 40px;
+    color: var(--dim);
     font-size: 12px;
     display: flex;
     justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 12px;
   }
-  footer a { color: var(--ink); }
-  @media (max-width: 720px) {
-    header { grid-template-columns: 1fr; }
-    .count { text-align: left; }
+  .foot a { color: var(--ink); }
+  .rail {
+    border-left: 1px solid var(--line);
+    background: rgba(7, 8, 12, 0.45);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    max-height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+  .rail head, .find { padding: 18px 18px 0; }
+  .find { display: flex; gap: 8px; }
+  input[type="search"] {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font: inherit;
+    outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--hot); }
+  .list { overflow: auto; padding: 12px; }
+  button.row {
+    width: 100%;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    align-items: baseline;
+    padding: 11px 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  button.row small { color: var(--dim); font-variant-numeric: tabular-nums; }
+  button.row em { font-style: normal; color: var(--dim); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  button.row strong { font-weight: 500; }
+  button.row[aria-current="true"] { background: var(--hot-dim); }
+  button.row[aria-current="true"] strong { color: white; }
+  button.row:hover { background: rgba(255,255,255,0.04); }
+  .none { color: var(--dim); padding: 8px 12px 20px; }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { position: relative; max-height: none; border-left: 0; border-top: 1px solid var(--line); }
+    .stage { padding: 24px 18px 32px; }
+    h1 { font-size: 64px; }
   }
   @media (prefers-reduced-motion: reduce) {
     canvas#field { display: none; }
@@ -193,173 +151,164 @@
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
-<div class="veil" aria-hidden="true"></div>
-<main>
-  <header>
-    <div>
-      <p class="mark">Ergin Kaplan</p>
-      <h1>Unique Archives Atelier</h1>
-      <p class="lede">A working index of original programs and archives. Add a record, keep the link, and the room scales past a hundred without changing shape.</p>
+<div class="scrim" aria-hidden="true"></div>
+<div class="shell">
+  <section class="stage">
+    <div class="top">
+      <span>Unique Archives Atelier</span>
+      <span><b id="pos">01</b> / <span id="total">00</span></span>
     </div>
-    <div class="count" aria-live="polite">
-      <b id="shown">0</b>
-      <span id="shown-label">on record</span>
+    <p class="kicker" id="kicker">Index</p>
+    <h1 id="title">Atelier</h1>
+    <p class="note" id="note"></p>
+    <div class="actions">
+      <a class="open" id="open" href="#">Open this archive</a>
+      <button class="nav" id="prev" type="button">Previous</button>
+      <button class="nav" id="next" type="button">Next</button>
     </div>
-  </header>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search name, note, or language" autocomplete="off" aria-label="Search the index">
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter by language"></div>
-  </div>
-  <ul class="grid" id="grid"></ul>
-  <p class="empty" id="empty" hidden>Nothing matches that cut.</p>
-  <footer>
-    <span>© 2026 Ergin Kaplan. Unique Archives Atelier.</span>
-    <a href="https://github.com/eerrgin/unique-archives-atelier">Source</a>
-  </footer>
-</main>
+    <div class="foot">
+      <span>© 2026 Ergin Kaplan</span>
+      <a href="https://github.com/eerrgin/unique-archives-atelier">Repository</a>
+    </div>
+  </section>
+  <aside class="rail">
+    <div class="find">
+      <input id="q" type="search" placeholder="Find a program, a language, a room" aria-label="Search archives">
+    </div>
+    <div class="list" id="list" role="listbox" aria-label="Archives"></div>
+    <p class="none" id="none" hidden>No record under that name.</p>
+  </aside>
+</div>
 <script>
 const ARCHIVES = [
-  {
-    name: "link-guard",
-    lang: "JavaScript",
-    kind: "CLI",
-    note: "Broken links, redirect chains, and slow responses, caught before release.",
-    href: "https://github.com/eerrgin/link-guard"
-  },
-  {
-    name: "ktrace-zero",
-    lang: "Rust",
-    kind: "Systems",
-    note: "eBPF sock_ops ring buffer, a cache-line RTT histogram, and an io_uring writer.",
-    href: "https://github.com/eerrgin/ktrace-zero"
-  },
-  {
-    name: "GreySignal",
-    lang: "Python",
-    kind: "Security",
-    note: "Passive audit of HTTP security headers, with a small request footprint.",
-    href: "https://github.com/eerrgin/GreySignal"
-  },
-  {
-    name: "VeilCheck",
-    lang: "Python",
-    kind: "Security",
-    note: "Local-only scan for secret-like values and risky configuration. No network.",
-    href: "https://github.com/eerrgin/VeilCheck"
-  },
-  {
-    name: "MycelForge",
-    lang: "TypeScript",
-    kind: "Lab",
-    note: "Formulation and growth-protocol engine for a mycelium biomaterial bench.",
-    href: "https://github.com/eerrgin/mycelforge"
-  },
-  {
-    name: "Casebreaker",
-    lang: "HTML",
-    kind: "Lab",
-    note: "A detective-style examiner that questions an engineer about a failing system.",
-    href: "https://github.com/eerrgin/casebreaker"
-  },
-  {
-    name: "Tigerk",
-    lang: "Python",
-    kind: "Study",
-    note: "A neural network written from scratch in pure Python, for study rather than scale.",
-    href: "https://github.com/eerrgin/Tigerk"
-  },
-  {
-    name: "DJ Lab",
-    lang: "JavaScript",
-    kind: "Audio",
-    note: "A browser desk that synthesizes its own audio. Nothing recorded, nothing licensed in.",
-    href: "https://github.com/eerrgin/ergin-dj-lab"
-  }
+  ["link-guard", "CLI · JavaScript", "The release gate for links. It walks a site, keeps the redirect chain, and fails the build when a URL is broken or late.", "https://github.com/eerrgin/link-guard"],
+  ["ktrace-zero", "Systems · Rust", "A quiet instrument for latency: eBPF sock_ops, a cache-line RTT histogram, and an io_uring writer that does not talk over the measurement.", "https://github.com/eerrgin/ktrace-zero"],
+  ["GreySignal", "Security · Python", "A passive reading of HTTP security headers. One light request, a structured report, no theatrics.", "https://github.com/eerrgin/GreySignal"],
+  ["VeilCheck", "Security · Python", "Looks through a local tree for secret-shaped strings and careless configuration. It never phones home and never runs the code.", "https://github.com/eerrgin/VeilCheck"],
+  ["MycelForge", "Lab · TypeScript", "A bench notebook for mycelium material: formulas, growth protocols, and the record of what the culture actually did.", "https://github.com/eerrgin/mycelforge"],
+  ["Casebreaker", "Lab · HTML", "An examination, not a quiz. It sits an engineer down and asks what the system did, in the manner of a case file.", "https://github.com/eerrgin/casebreaker"],
+  ["Tigerk", "Study · Python", "A neural net with nothing hidden in a library. Written so the arithmetic can be read with a finger on the page.", "https://github.com/eerrgin/Tigerk"],
+  ["DJ Lab", "Audio · JavaScript", "A desk in the browser. Every sound is synthesized here. No borrowed recording, no licensed sample.", "https://github.com/eerrgin/ergin-dj-lab"],
+  ["Light Stones", "Browser · HTML", "An original experiment in what a browser surface can be when it is built as an instrument, not a window frame.", "https://github.com/eerrgin/light-stones-browser"],
+  ["OS Atlas", "Study · Python", "A map of Windows and Linux as they actually arrived: history, branches, and the first commands that still matter.", "https://github.com/eerrgin/OS-Atlas"],
+  ["Linux Lab", "Study · HTML", "The first terminal hour. Short instructions, two small examples, nothing borrowed from a course platform.", "https://github.com/eerrgin/ergin-linux-lab"],
+  ["Apex", "Study · HTML", "An offline mentor that grows its own way of teaching. Built for a student who is starting from an empty file.", "https://github.com/eerrgin/ergin-kaplan-apex"],
+  ["ELF Defteri", "Systems · C", "A defensive reading of an ELF header. It reports the stack's NX bit. It does not exploit anything.", "https://github.com/eerrgin/ergin-elf-defteri"],
+  ["Süreç Omurgası", "Systems · C++", "The spine of a Linux process, taken from /proc: resident memory, threads, and context switches. C++17, with tests.", "https://github.com/eerrgin/ergin-surec-omurgasi"],
+  ["Bellek Alanı", "Systems · C", "A fixed arena for a process that stays up overnight. Aligned, refuses to overflow, and proves it with tests.", "https://github.com/eerrgin/ergin-bellek-alani"],
+  ["Android Lab", "Systems · Python", "A small factory of producer, service, and consumer. Ring buffer, audit channel, and a query over the trace.", "https://github.com/eerrgin/ergin-android-lab"],
+  ["Kaplan Net", "Arcade · JavaScript", "Twenty original browser games set in a 2003 neighborhood internet cafe. The room is fiction. The code is his.", "https://github.com/eerrgin/ergin-kaplan-net"],
+  ["Nova Lab", "Security · HTML", "A cybersecurity classroom built as a lab bench, not a poster.", "https://github.com/eerrgin/nova-cybersecurity-lab"],
+  ["Defense Anatomy", "Security · TypeScript", "The shape of a defense, drawn so each layer can be pointed at and named.", "https://github.com/eerrgin/ergin-lab-savunma-anatomisi"],
+  ["ImageForge", "Media · Python", "A forge for images: local operations, no borrowed brand, a place to see what the pixels actually changed.", "https://github.com/eerrgin/ImageForge"],
+  ["Dramatic Code Route", "Study · C", "Independent C examples laid out as a route. Each commit is a step a student can walk.", "https://github.com/eerrgin/DramaticCodeRoute"],
+  ["Mathematics", "Study · HTML", "Mathematics set beside the programs that use it, so neither subject has to pretend the other is optional.", "https://github.com/eerrgin/mathematics-and-programming"],
+  ["Dev Toolkit", "CLI · Python", "A modular kit of command-line utilities. Pure Python, MIT, meant to be taken apart.", "https://github.com/eerrgin/dev-toolkit-monorepo"],
+  ["Ustalık", "CLI · Python", "The skeleton of that same kit, kept when the tools themselves were still a decision.", "https://github.com/eerrgin/ustalik-final"],
+  ["Laboratory Records", "Archive · Python", "Specimens, runs, instruments, bench notes. A record cabinet that uses only the standard library.", "https://github.com/eerrgin/ergin-benzersiz-laboratuvar-kayitlar"],
+  ["Event Archive", "Archive · Python", "Events, audit rows, and the pipe that ingests them. Pure Python.", "https://github.com/eerrgin/ergin-kayitlar"],
+  ["Note Vault", "Archive · TypeScript", "A one-person vault for notes. Not a product. A locked drawer with a clean key.", "https://github.com/eerrgin/ergin-kaplan-not-kasasi"],
+  ["Deep Project", "Study · Python", "A structured English room for a longer experiment. The work is filed so it can be continued, not admired once.", "https://github.com/eerrgin/ergin-kaplan-deep-project"],
+  ["Advanced Experiment", "Lab · HTML", "A public bench for a harder trial. The result is allowed to stay unfinished.", "https://github.com/eerrgin/ergin-kaplan-advanced-experiment"],
+  ["Code Analysis", "Study", "A close reading of code, kept for teaching and for the next person who has to change it.", "https://github.com/eerrgin/Kodlarin-Derin-Analizi"],
+  ["Linux, Told Plain", "Study", "History, distributions, and the commands that survive fashion. Public facts, written as a course of one's own.", "https://github.com/eerrgin/Linux-Temel-Kullanim-Tarihi"],
+  ["Windows, Told Plain", "Study", "The same plain telling, on the other side of the desk.", "https://github.com/eerrgin/Windows-Temel-Kullanim-Tarihi"],
+  ["Istanbul Cockpit", "Lab · JavaScript", "A cockpit laid over the city: instruments first, decoration nowhere.", "https://github.com/eerrgin/istanbul-cockpit"],
+  ["Aether Lab", "Lab · JavaScript", "An open room for an atmosphere that had not found its program yet.", "https://github.com/eerrgin/aether-lab"],
+  ["Sail Nova", "Lab · JavaScript", "A drift study under a made-up sky. Motion as the subject, not the decoration.", "https://github.com/eerrgin/sail-nova-xenon-drift"],
+  ["Project Channel", "Index", "A public channel where projects are announced in the order they became real.", "https://github.com/eerrgin/ergin-project-channel"],
+  ["Kaplan Lab", "Lab · HTML", "The workshop table itself. Experiments land here before they earn a name.", "https://github.com/eerrgin/erginkaplan_lab"],
+  ["Lab Extra", "Lab · HTML", "The overflow bench. Work that did not fit the first room and did not deserve to disappear.", "https://github.com/eerrgin/ergin-lab-extra"],
+  ["Personal site", "Web", "The front door, when the atelier is too large to be the introduction.", "https://eerrgin-github-io.vercel.app"]
 ];
 
-const grid = document.getElementById("grid");
-const empty = document.getElementById("empty");
-const shown = document.getElementById("shown");
+const title = document.getElementById("title");
+const note = document.getElementById("note");
+const kicker = document.getElementById("kicker");
+const open = document.getElementById("open");
+const pos = document.getElementById("pos");
+const total = document.getElementById("total");
+const list = document.getElementById("list");
+const none = document.getElementById("none");
 const q = document.getElementById("q");
-const chips = document.getElementById("chips");
-let lang = "All";
+let current = 0;
 
-function languages() {
-  return ["All", ...new Set(ARCHIVES.map((item) => item.lang))];
-}
-
-function paintChips() {
-  chips.replaceChildren();
-  for (const name of languages()) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "chip";
-    button.textContent = name;
-    button.setAttribute("aria-pressed", String(name === lang));
-    button.addEventListener("click", () => {
-      lang = name;
-      paintChips();
-      paint();
-    });
-    chips.appendChild(button);
-  }
-}
-
-function matches(item) {
-  if (lang !== "All" && item.lang !== lang) return false;
+function visible() {
   const needle = q.value.trim().toLowerCase();
-  if (!needle) return true;
-  return (item.name + " " + item.note + " " + item.lang + " " + item.kind).toLowerCase().includes(needle);
+  return ARCHIVES.map((row, index) => ({ row, index })).filter(({ row }) => {
+    if (!needle) return true;
+    return (row[0] + " " + row[1] + " " + row[2]).toLowerCase().includes(needle);
+  });
+}
+
+function show(index) {
+  current = index;
+  const row = ARCHIVES[index];
+  title.textContent = row[0];
+  kicker.textContent = row[1];
+  note.textContent = row[2];
+  open.href = row[3];
+  pos.textContent = String(index + 1).padStart(2, "0");
+  for (const button of list.querySelectorAll("button.row")) {
+    button.setAttribute("aria-current", button.dataset.index === String(index) ? "true" : "false");
+  }
 }
 
 function paint() {
-  const rows = ARCHIVES.filter(matches);
-  shown.textContent = String(rows.length);
-  grid.replaceChildren();
-  empty.hidden = rows.length !== 0;
-  for (const item of rows) {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = item.href;
-    a.target = "_blank";
-    a.rel = "noreferrer";
-    a.innerHTML =
-      '<div class="meta"><span></span><span></span></div>' +
-      "<h2></h2><p class=\"blurb\"></p><div class=\"go\">Open archive</div>";
-    a.querySelector(".meta span").textContent = item.lang;
-    a.querySelector(".meta span:last-child").textContent = item.kind;
-    a.querySelector("h2").textContent = item.name;
-    a.querySelector(".blurb").textContent = item.note;
-    li.appendChild(a);
-    grid.appendChild(li);
+  const rows = visible();
+  total.textContent = String(ARCHIVES.length).padStart(2, "0");
+  list.replaceChildren();
+  none.hidden = rows.length !== 0;
+  for (const { row, index } of rows) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "row";
+    button.dataset.index = String(index);
+    button.setAttribute("role", "option");
+    const num = document.createElement("small");
+    num.textContent = String(index + 1).padStart(2, "0");
+    const name = document.createElement("strong");
+    name.textContent = row[0];
+    const kind = document.createElement("em");
+    kind.textContent = row[1].split("·")[0].trim();
+    button.append(num, name, kind);
+    button.addEventListener("click", () => show(index));
+    list.appendChild(button);
   }
+  if (!rows.some(({ index }) => index === current) && rows[0]) show(rows[0].index);
+  else show(current);
 }
 
+document.getElementById("next").addEventListener("click", () => {
+  const rows = visible();
+  const at = rows.findIndex(({ index }) => index === current);
+  const next = rows[(at + 1) % rows.length];
+  if (next) show(next.index);
+});
+document.getElementById("prev").addEventListener("click", () => {
+  const rows = visible();
+  const at = rows.findIndex(({ index }) => index === current);
+  const prev = rows[(at - 1 + rows.length) % rows.length];
+  if (prev) show(prev.index);
+});
 q.addEventListener("input", paint);
-paintChips();
+addEventListener("keydown", (event) => {
+  if (event.target === q) return;
+  if (event.key === "ArrowDown" || event.key === "j") { event.preventDefault(); document.getElementById("next").click(); }
+  if (event.key === "ArrowUp" || event.key === "k") { event.preventDefault(); document.getElementById("prev").click(); }
+  if (event.key === "Enter") open.click();
+});
 paint();
 
 const canvas = document.getElementById("field");
-const ctx = canvas.getContext("2d", { alpha: true });
+const ctx = canvas.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let w = 0;
-let h = 0;
-let dpr = 1;
-let tick = 0;
-let px = 0.62;
-let py = 0.28;
-const nodes = Array.from({ length: 54 }, (_, i) => ({
-  ax: (i * 47) % 1000 / 1000,
-  ay: (i * 83) % 1000 / 1000,
-  sp: 0.15 + (i % 7) * 0.03,
-  ph: i * 0.7
-}));
+let w = 0, h = 0, dpr = 1, t = 0;
+let ax = 0.72, ay = 0.38, tx = ax, ty = ay;
 
 function resize() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  w = innerWidth;
-  h = innerHeight;
+  w = innerWidth; h = innerHeight;
   canvas.width = Math.floor(w * dpr);
   canvas.height = Math.floor(h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -367,45 +316,51 @@ function resize() {
 
 function frame() {
   if (!reduced) requestAnimationFrame(frame);
-  tick += 0.0045;
+  t += 0.006;
+  ax += (tx - ax) * 0.06;
+  ay += (ty - ay) * 0.06;
   ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = "rgba(231,228,220,0.045)";
+  ctx.fillStyle = "#07080c";
+  ctx.fillRect(0, 0, w, h);
+
+  const sweep = ((t * 28) % (h + 180)) - 90;
+  const band = ctx.createLinearGradient(0, sweep, 0, sweep + 90);
+  band.addColorStop(0, "rgba(255,77,28,0)");
+  band.addColorStop(0.5, "rgba(255,77,28,0.09)");
+  band.addColorStop(1, "rgba(255,77,28,0)");
+  ctx.fillStyle = band;
+  ctx.fillRect(0, sweep, w, 90);
+
+  const cx = ax * w, cy = ay * h, radius = Math.max(w, h) * 0.28;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.strokeStyle = "rgba(244,241,234,0.16)";
   ctx.lineWidth = 1;
-  const drift = tick * 18;
-  for (let y = -40; y < h + 40; y += 48) {
+  const shift = (t * 24) % 36;
+  for (let i = -h; i < w + h; i += 18) {
     ctx.beginPath();
-    ctx.moveTo(0, y + (drift % 48));
-    ctx.lineTo(w, y + (drift % 48));
+    ctx.moveTo(i + shift, 0);
+    ctx.lineTo(i + shift - h, h);
     ctx.stroke();
   }
-  const points = nodes.map((node) => {
-    const x = ((node.ax + Math.sin(tick * node.sp + node.ph) * 0.035 + (px - 0.5) * 0.02) % 1) * w;
-    const y = ((node.ay + Math.cos(tick * node.sp * 0.8 + node.ph) * 0.03 + (py - 0.5) * 0.015) % 1) * h;
-    return [x < 0 ? x + w : x, y < 0 ? y + h : y];
-  });
-  ctx.strokeStyle = "rgba(198,163,106,0.16)";
-  for (let i = 0; i < points.length; i++) {
-    for (let j = i + 1; j < points.length; j++) {
-      const dx = points[i][0] - points[j][0];
-      const dy = points[i][1] - points[j][1];
-      if (dx * dx + dy * dy < 150 * 150) {
-        ctx.beginPath();
-        ctx.moveTo(points[i][0], points[i][1]);
-        ctx.lineTo(points[j][0], points[j][1]);
-        ctx.stroke();
-      }
-    }
-  }
-  ctx.fillStyle = "rgba(231,228,220,0.55)";
-  for (const [x, y] of points) {
-    ctx.fillRect(x, y, 1.4, 1.4);
-  }
+  ctx.restore();
+
+  ctx.strokeStyle = "rgba(255,77,28,0.55)";
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, t % (Math.PI * 2), t % (Math.PI * 2) + 0.9);
+  ctx.stroke();
+
+  ctx.font = "12px Outfit, sans-serif";
+  ctx.fillStyle = "rgba(244,241,234,0.28)";
+  ctx.fillText(String(Math.floor(t * 100)).padStart(5, "0"), 24, h - 28);
 }
 
 addEventListener("resize", resize);
 addEventListener("pointermove", (event) => {
-  px = event.clientX / Math.max(w, 1);
-  py = event.clientY / Math.max(h, 1);
+  tx = event.clientX / Math.max(w, 1);
+  ty = event.clientY / Math.max(h, 1);
 }, { passive: true });
 resize();
 if (!reduced) requestAnimationFrame(frame);
