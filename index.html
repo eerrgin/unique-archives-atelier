@@ -1,370 +1,1035 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unique Archives Atelier — Ergin Kaplan</title>
-<meta name="description" content="The public index of original programs and archives by Ergin Kaplan.">
-<meta name="author" content="Ergin Kaplan">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@340;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --void: #07080c;
-    --ink: #f4f1ea;
-    --dim: #9b968c;
-    --line: rgba(244, 241, 234, 0.14);
-    --hot: #ff4d1c;
-    --hot-dim: rgba(255, 77, 28, 0.16);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c16">
+  <meta name="description" content="Ergin Kaplan'ın özgün yazılım projeleri, geliştirici araçları, sistem laboratuvarları, tarayıcı uygulamaları ve teknik araştırmaları.">
+  <meta name="author" content="Ergin Kaplan">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://eerrgin.github.io/unique-archives-atelier/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ergin Kaplan — Unique Archives Atelier">
+  <meta property="og:description" content="Bağımsız yazılım üretimi, araçlar ve teknik araştırmalar için seçilmiş proje arşivi.">
+  <meta property="og:url" content="https://eerrgin.github.io/unique-archives-atelier/">
+  <title>Ergin Kaplan — Unique Archives Atelier | Proje Arşivi</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Unique Archives Atelier — Ergin Kaplan",
+    "description": "Ergin Kaplan tarafından geliştirilen yazılım projeleri, araçlar ve teknik araştırmalar.",
+    "url": "https://eerrgin.github.io/unique-archives-atelier/",
+    "author": {
+      "@type": "Person",
+      "name": "Ergin Kaplan",
+      "url": "https://eerrgin.github.io/ergin-kaplan/"
+    }
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--void); color: var(--ink); }
-  body {
-    font-family: Outfit, sans-serif;
-    font-weight: 340;
-    min-height: 100%;
-  }
-  canvas#field { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
-  .scrim {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    background:
-      radial-gradient(900px 520px at 80% 0%, rgba(255, 77, 28, 0.16), transparent 60%),
-      linear-gradient(90deg, rgba(7, 8, 12, 0.88) 0%, rgba(7, 8, 12, 0.55) 48%, rgba(7, 8, 12, 0.78) 100%);
-  }
-  .shell {
-    position: relative; z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-    min-height: 100vh;
-  }
-  .stage { padding: 36px 40px 48px; display: flex; flex-direction: column; min-width: 0; }
-  .top {
-    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
-    letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; color: var(--dim);
-  }
-  .top b { color: var(--ink); font-weight: 500; }
-  h1 {
-    margin: 28px 0 0;
-    font-family: "Instrument Serif", serif;
-    font-weight: 400;
-    font-size: clamp(64px, 9vw, 124px);
-    line-height: 0.84;
-    letter-spacing: -0.035em;
-  }
-  .kicker {
-    margin-top: 22px;
-    color: var(--hot);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    font-size: 12px;
-  }
-  .note {
-    max-width: 38ch;
-    margin: 16px 0 0;
-    font-size: clamp(18px, 2vw, 22px);
-    line-height: 1.35;
-    color: #ddd8ce;
-  }
-  .actions { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
-  a.open, button.nav {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    text-decoration: none;
-    padding: 12px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  a.open { background: var(--ink); color: #111; border-color: var(--ink); font-weight: 500; }
-  a.open:hover { background: var(--hot); border-color: var(--hot); color: white; }
-  button.nav:hover, button.nav:focus-visible, a.open:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
-  .foot {
-    margin-top: auto;
-    padding-top: 40px;
-    color: var(--dim);
-    font-size: 12px;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .foot a { color: var(--ink); }
-  .rail {
-    border-left: 1px solid var(--line);
-    background: rgba(7, 8, 12, 0.45);
-    backdrop-filter: blur(10px);
-    display: flex;
-    flex-direction: column;
-    max-height: 100vh;
-    position: sticky;
-    top: 0;
-  }
-  .rail head, .find { padding: 18px 18px 0; }
-  .find { display: flex; gap: 8px; }
-  input[type="search"] {
-    width: 100%;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font: inherit;
-    outline: none;
-  }
-  input[type="search"]:focus { border-color: var(--hot); }
-  .list { overflow: auto; padding: 12px; }
-  button.row {
-    width: 100%;
-    text-align: left;
-    display: grid;
-    grid-template-columns: 36px 1fr auto;
-    gap: 10px;
-    align-items: baseline;
-    padding: 11px 10px;
-    margin: 0;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-  button.row small { color: var(--dim); font-variant-numeric: tabular-nums; }
-  button.row em { font-style: normal; color: var(--dim); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  button.row strong { font-weight: 500; }
-  button.row[aria-current="true"] { background: var(--hot-dim); }
-  button.row[aria-current="true"] strong { color: white; }
-  button.row:hover { background: rgba(255,255,255,0.04); }
-  .none { color: var(--dim); padding: 8px 12px 20px; }
-  @media (max-width: 900px) {
-    .shell { grid-template-columns: 1fr; }
-    .rail { position: relative; max-height: none; border-left: 0; border-top: 1px solid var(--line); }
-    .stage { padding: 24px 18px 32px; }
-    h1 { font-size: 64px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    canvas#field { display: none; }
-  }
-</style>
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080c16;
+      --panel: rgba(15, 22, 38, .78);
+      --panel-strong: #111a2b;
+      --ink: #f2f6ff;
+      --muted: #a2aec3;
+      --subtle: #72819a;
+      --line: rgba(159, 181, 219, .15);
+      --cyan: #72e4e1;
+      --blue: #7ca8ff;
+      --violet: #aa94ff;
+      --green: #8ee0b7;
+      --radius: 22px;
+      --max: 1220px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% -12%, rgba(71, 105, 184, .28), transparent 42rem),
+        radial-gradient(ellipse at 93% 16%, rgba(80, 210, 207, .13), transparent 36rem),
+        radial-gradient(ellipse at 60% 75%, rgba(131, 100, 214, .08), transparent 44rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .35;
+      background-image:
+        linear-gradient(rgba(153, 178, 220, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(153, 178, 220, .045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -70px;
+      z-index: 20;
+      padding: 10px 14px;
+      background: var(--cyan);
+      color: #061018;
+      border-radius: 10px;
+      font-weight: 800;
+    }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(114, 228, 225, .46);
+      border-radius: 12px;
+      color: var(--cyan);
+      background: linear-gradient(145deg, rgba(114, 228, 225, .14), rgba(124, 168, 255, .08));
+      font-size: 13px;
+      letter-spacing: -.08em;
+      font-weight: 900;
+    }
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .brand-copy small { margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .nav { display: flex; gap: 26px; align-items: center; }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: .14em;
+      transition: color .18s ease;
+    }
+    .nav a:hover { color: var(--cyan); }
+    .nav .nav-cta {
+      padding: 10px 15px;
+      border: 1px solid rgba(114, 228, 225, .3);
+      border-radius: 999px;
+      color: var(--cyan);
+      background: rgba(114, 228, 225, .06);
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr);
+      gap: 52px;
+      align-items: end;
+      padding: 86px 0 66px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 23px;
+      height: 1px;
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(114, 228, 225, .7);
+    }
+    h1 {
+      max-width: 840px;
+      margin: 23px 0 22px;
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: .99;
+      letter-spacing: -.075em;
+      font-weight: 720;
+    }
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(95deg, #f4f7ff 0%, #9fbaff 45%, #72e4e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-lede {
+      max-width: 690px;
+      margin: 0;
+      color: #b9c4d8;
+      font-size: clamp(15px, 1.6vw, 18px);
+      line-height: 1.8;
+    }
+    .hero-lede strong { color: var(--ink); font-weight: 650; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 29px; }
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 17px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .025em;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(114, 228, 225, .6); }
+    .btn-primary {
+      color: #06131a;
+      border-color: transparent;
+      background: linear-gradient(105deg, var(--cyan), #a4f1d1);
+      box-shadow: 0 12px 35px rgba(76, 213, 192, .15);
+    }
+    .btn-primary:hover { background: linear-gradient(105deg, #a4f1d1, var(--cyan)); }
+    .btn-quiet { background: rgba(255,255,255,.025); }
+    .identity-panel {
+      position: relative;
+      min-height: 240px;
+      overflow: hidden;
+      padding: 24px;
+      border: 1px solid rgba(138, 167, 220, .2);
+      border-radius: 25px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(114,228,225,.14), transparent 52%),
+        linear-gradient(145deg, rgba(20, 31, 52, .9), rgba(10, 16, 29, .88));
+      box-shadow: 0 24px 80px rgba(0,0,0,.2);
+    }
+    .identity-panel::before {
+      content: "EK";
+      position: absolute;
+      right: -7px;
+      bottom: -60px;
+      color: rgba(190, 212, 255, .055);
+      font-size: 220px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.13em;
+      pointer-events: none;
+    }
+    .panel-code { color: var(--subtle); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .identity-panel h2 { position: relative; margin: 26px 0 9px; font-size: 22px; letter-spacing: -.04em; }
+    .identity-panel p { position: relative; max-width: 260px; margin: 0; color: var(--muted); font-size: 13px; }
+    .panel-foot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: #cad4e6;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .signal { display: inline-flex; align-items: center; gap: 7px; color: var(--green); }
+    .signal::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(142,224,183,.75);
+    }
+    .feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin: 0 0 70px;
+    }
+    .feature {
+      position: relative;
+      min-height: 144px;
+      padding: 21px 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(20, 30, 49, .8), rgba(12, 19, 33, .78));
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .feature:hover { transform: translateY(-3px); border-color: rgba(114,228,225,.42); }
+    .feature-index { color: var(--cyan); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .feature h3 { margin: 14px 0 5px; font-size: 19px; letter-spacing: -.04em; }
+    .feature p { max-width: 320px; margin: 0; color: var(--muted); font-size: 12px; }
+    .feature-arrow { position: absolute; right: 20px; top: 18px; color: var(--subtle); font-size: 18px; }
+    .catalog { padding: 4px 0 88px; }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 23px;
+    }
+    .section-kicker { color: var(--cyan); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; font-weight: 800; }
+    .section-top h2 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 39px); letter-spacing: -.06em; }
+    .section-top p { max-width: 440px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 15px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(14, 21, 36, .72);
+      backdrop-filter: blur(18px);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter {
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .filter:hover { color: var(--ink); background: rgba(255,255,255,.045); }
+    .filter[aria-pressed="true"] {
+      color: var(--cyan);
+      border-color: rgba(114,228,225,.28);
+      background: rgba(114,228,225,.09);
+    }
+    .search-wrap { position: relative; flex: 0 1 265px; }
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      left: 13px;
+      top: 7px;
+      color: var(--subtle);
+      font-size: 22px;
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      height: 39px;
+      padding: 0 13px 0 38px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: rgba(4, 9, 18, .55);
+      outline: none;
+      font-size: 12px;
+    }
+    #search::placeholder { color: #78869e; }
+    #search:focus { border-color: rgba(114,228,225,.6); box-shadow: 0 0 0 3px rgba(114,228,225,.08); }
+    .catalog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 0 2px 15px;
+      color: var(--subtle);
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .catalog-meta strong { color: var(--ink); font-weight: 750; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .project {
+      position: relative;
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        linear-gradient(150deg, rgba(20, 30, 49, .78), rgba(10, 16, 28, .86));
+      box-shadow: 0 10px 35px rgba(0,0,0,.1);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124,168,255,.42);
+      background: linear-gradient(150deg, rgba(26, 39, 64, .92), rgba(11, 19, 34, .94));
+    }
+    .project::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      opacity: .8;
+    }
+    .project-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .project-number { color: #697991; font-size: 10px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+    .project-type {
+      max-width: 72%;
+      overflow: hidden;
+      padding: 5px 8px;
+      border: 1px solid rgba(152,177,218,.16);
+      border-radius: 999px;
+      color: #aabbd5;
+      background: rgba(130,157,205,.055);
+      font-size: 9px;
+      letter-spacing: .08em;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .project h3 { margin: 19px 0 8px; font-size: 19px; line-height: 1.2; letter-spacing: -.045em; }
+    .project p { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .project-bottom { display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: wrap; margin-top: auto; padding-top: 13px; border-top: 1px solid rgba(159,181,219,.1); }
+    .project-status { display: inline-flex; align-items: center; gap: 6px; color: #92cdbd; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; }
+    .project-status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 11px; }
+    .project-links a { color: var(--cyan); text-decoration: none; font-size: 10px; font-weight: 800; }
+    .project-links a:hover { color: white; text-decoration: underline; text-underline-offset: 3px; }
+    .project-links a.repo-link { color: #a9b9d2; }
+    .empty {
+      display: none;
+      padding: 42px 20px;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 40px;
+      align-items: start;
+      padding: 34px;
+      margin: 0 0 76px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: linear-gradient(110deg, rgba(24,35,58,.7), rgba(13,20,34,.8));
+    }
+    .principles h2 { margin: 8px 0 0; font-size: 27px; line-height: 1.15; letter-spacing: -.05em; }
+    .principles p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .principles strong { color: var(--ink); }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 22px 0 32px;
+      border-top: 1px solid var(--line);
+      color: var(--subtle);
+      font-size: 11px;
+    }
+    .footer strong { color: var(--ink); font-weight: 750; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--cyan); }
+    @media (max-width: 940px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 66px; }
+      .identity-panel { max-width: 520px; min-height: 190px; }
+      .feature-strip { grid-template-columns: 1fr 1fr; }
+      .feature:last-child { grid-column: 1 / -1; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .topbar { height: 68px; }
+      .brand-copy strong { font-size: 11px; }
+      .brand-copy small { font-size: 8px; }
+      .nav { gap: 13px; }
+      .nav a { font-size: 9px; letter-spacing: .08em; }
+      .nav .nav-cta { padding: 8px 10px; }
+      .hero { padding: 54px 0 45px; }
+      h1 { font-size: clamp(43px, 13vw, 66px); }
+      .hero-lede { font-size: 14px; }
+      .identity-panel { padding: 20px; }
+      .feature-strip { grid-template-columns: 1fr; margin-bottom: 54px; }
+      .feature:last-child { grid-column: auto; }
+      .section-top { display: block; }
+      .section-top p { margin-top: 12px; }
+      .toolbar { align-items: stretch; }
+      .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 3px; }
+      .filter { flex: 0 0 auto; }
+      .search-wrap { flex-basis: 100%; }
+      .grid { grid-template-columns: 1fr; }
+      .project { min-height: 220px; }
+      .principles { grid-template-columns: 1fr; gap: 17px; padding: 24px; }
+      .catalog { padding-bottom: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
 </head>
 <body>
-<canvas id="field" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
-<div class="shell">
-  <section class="stage">
-    <div class="top">
-      <span>Unique Archives Atelier</span>
-      <span><b id="pos">01</b> / <span id="total">00</span></span>
+  <a class="skip-link" href="#catalog">Proje kataloğuna geç</a>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Ergin Kaplan Unique Archives Atelier ana sayfa">
+      <span class="brand-mark" aria-hidden="true">EK</span>
+      <span class="brand-copy">
+        <strong>Ergin Kaplan</strong>
+        <small>Unique Archives Atelier</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Ana gezinme">
+      <a href="#catalog">Projeler</a>
+      <a href="https://eerrgin.github.io/ergin-kaplan/" target="_blank" rel="noopener noreferrer">Profil</a>
+      <a class="nav-cta" href="https://github.com/eerrgin" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Bağımsız yazılım üretimi · Teknik araştırma</div>
+        <h1 id="page-title">Fikirden sisteme.<span>Üretim arşivi.</span></h1>
+        <p class="hero-lede">
+          <strong>Unique Archives Atelier, Ergin Kaplan'ın geliştirdiği projelerin seçilmiş kataloğudur.</strong>
+          Yazılım araçları, tarayıcı uygulamaları, sistem laboratuvarları ve öğrenme projeleri burada bir araya gelir.
+          Her kayıt doğrudan kaynak depoya veya yayımlanmış sürüme bağlanır; deneysel çalışmalar da oldukları gibi tanımlanır.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Projeleri keşfet <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-quiet" href="https://github.com/eerrgin" target="_blank" rel="noopener noreferrer">GitHub profilini görüntüle ↗</a>
+        </div>
+      </div>
+      <aside class="identity-panel" aria-label="Proje arşivi kimliği">
+        <div class="panel-code">EK / Atelier index / 2026</div>
+        <h2>Ergin Kaplan<br>Software & Systems</h2>
+        <p>Bağımsız geliştirilen araçlar, uygulamalar ve araştırma alanları. Tek bir isim, doğrulanabilir kaynaklar.</p>
+        <div class="panel-foot">
+          <span>Project archive</span>
+          <span class="signal">Public index</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="feature-strip" aria-label="Öne çıkan projeler">
+      <a class="feature" href="https://github.com/eerrgin/link-guard" target="_blank" rel="noopener noreferrer">
+        <span class="feature-index">01 / Developer tooling</span>
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+        <h3>Link Guard</h3>
+        <p>Yayın öncesi kırık bağlantı, yönlendirme ve yavaş yanıt kontrolü.</p>
+      </a>
+      <a class="feature" href="https://github.com/eerrgin/ImageForge/releases/latest" target="_blank" rel="noopener noreferrer">
+        <span class="feature-index">02 / Local application</span>
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+        <h3>ImageForge</h3>
+        <p>Windows ve Android için yerel galeri, görsel inceleme ve metadata temizleme.</p>
+      </a>
+      <a class="feature" href="https://eerrgin.github.io/mycelforge/" target="_blank" rel="noopener noreferrer">
+        <span class="feature-index">03 / Research lab</span>
+        <span class="feature-arrow" aria-hidden="true">↗</span>
+        <h3>MycelForge</h3>
+        <p>Miselyum biyomalzemeleri için formül ve laboratuvar protokolü deneyi.</p>
+      </a>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="section-top">
+        <div>
+          <div class="section-kicker">The collection / 01—∞</div>
+          <h2 id="catalog-title">Proje kataloğu</h2>
+        </div>
+        <p>Bir başlık seç, alanına göre filtrele veya doğrudan ara. Canlı uygulama bağlantısı olmayan kayıtlarda kaynak depo açılır.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Proje kategorileri">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+          <button class="filter" type="button" data-filter="tool" aria-pressed="false">Yazılım araçları</button>
+          <button class="filter" type="button" data-filter="system" aria-pressed="false">Sistemler</button>
+          <button class="filter" type="button" data-filter="security" aria-pressed="false">Güvenlik</button>
+          <button class="filter" type="button" data-filter="learning" aria-pressed="false">Eğitim</button>
+          <button class="filter" type="button" data-filter="lab" aria-pressed="false">Laboratuvar</button>
+          <button class="filter" type="button" data-filter="experiment" aria-pressed="false">Deneysel</button>
+          <button class="filter" type="button" data-filter="archive" aria-pressed="false">Arşiv</button>
+        </div>
+        <label class="search-wrap">
+          <span class="skip-link">Projelerde ara</span>
+          <input id="search" type="search" placeholder="Proje, teknoloji veya konu ara…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="catalog-meta">
+        <span><strong id="result-count">0</strong> proje listeleniyor</span>
+        <span>Ergin Kaplan / Original work index</span>
+      </div>
+      <div class="grid" id="project-grid" aria-live="polite"></div>
+      <div class="empty" id="empty-state">Bu arama için eşleşen bir proje bulunamadı. Başka bir kelime veya kategori dene.</div>
+    </section>
+
+    <section class="principles" aria-labelledby="principles-title">
+      <div>
+        <div class="section-kicker">Editoryal yaklaşım</div>
+        <h2 id="principles-title">Gösteriş değil, izlenebilir üretim.</h2>
+      </div>
+      <p>
+        Bu arşivde proje durumu olduğundan ileri gösterilmez. <strong>Prototip, eğitim deneyi ve araştırma</strong> kayıtları bu kapsamlarıyla işaretlenir.
+        Güvenlik araçları yalnızca yetkili kullanım bağlamında sunulur. Başka geliştiricilere ait fork depolar ve özel depolar,
+        Ergin Kaplan'ın özgün çalışmasıymış gibi listelenmez. Kaynak kodu, kapsamı ve sınırları her projenin kendi deposunda incelenebilir.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <div><strong>© <span id="year">2026</span> Ergin Kaplan</strong> · Unique Archives Atelier</div>
+    <div class="footer-links">
+      <a href="https://eerrgin.github.io/" target="_blank" rel="noopener noreferrer">Ana site</a>
+      <a href="https://eerrgin.github.io/ergin-kaplan/" target="_blank" rel="noopener noreferrer">Ergin Kaplan profili</a>
+      <a href="https://github.com/eerrgin/unique-archives-atelier" target="_blank" rel="noopener noreferrer">Bu arşivin deposu</a>
     </div>
-    <p class="kicker" id="kicker">Index</p>
-    <h1 id="title">Atelier</h1>
-    <p class="note" id="note"></p>
-    <div class="actions">
-      <a class="open" id="open" href="#">Open this archive</a>
-      <button class="nav" id="prev" type="button">Previous</button>
-      <button class="nav" id="next" type="button">Next</button>
-    </div>
-    <div class="foot">
-      <span>© 2026 Ergin Kaplan</span>
-      <a href="https://github.com/eerrgin/unique-archives-atelier">Repository</a>
-    </div>
-  </section>
-  <aside class="rail">
-    <div class="find">
-      <input id="q" type="search" placeholder="Find a program, a language, a room" aria-label="Search archives">
-    </div>
-    <div class="list" id="list" role="listbox" aria-label="Archives"></div>
-    <p class="none" id="none" hidden>No record under that name.</p>
-  </aside>
-</div>
-<script>
-const ARCHIVES = [
-  ["link-guard", "CLI · JavaScript", "The release gate for links. It walks a site, keeps the redirect chain, and fails the build when a URL is broken or late.", "https://github.com/eerrgin/link-guard"],
-  ["ktrace-zero", "Systems · Rust", "A quiet instrument for latency: eBPF sock_ops, a cache-line RTT histogram, and an io_uring writer that does not talk over the measurement.", "https://github.com/eerrgin/ktrace-zero"],
-  ["GreySignal", "Security · Python", "A passive reading of HTTP security headers. One light request, a structured report, no theatrics.", "https://github.com/eerrgin/GreySignal"],
-  ["VeilCheck", "Security · Python", "Looks through a local tree for secret-shaped strings and careless configuration. It never phones home and never runs the code.", "https://github.com/eerrgin/VeilCheck"],
-  ["MycelForge", "Lab · TypeScript", "A bench notebook for mycelium material: formulas, growth protocols, and the record of what the culture actually did.", "https://github.com/eerrgin/mycelforge"],
-  ["Casebreaker", "Lab · HTML", "An examination, not a quiz. It sits an engineer down and asks what the system did, in the manner of a case file.", "https://github.com/eerrgin/casebreaker"],
-  ["Tigerk", "Study · Python", "A neural net with nothing hidden in a library. Written so the arithmetic can be read with a finger on the page.", "https://github.com/eerrgin/Tigerk"],
-  ["DJ Lab", "Audio · JavaScript", "A desk in the browser. Every sound is synthesized here. No borrowed recording, no licensed sample.", "https://github.com/eerrgin/ergin-dj-lab"],
-  ["Light Stones", "Browser · HTML", "An original experiment in what a browser surface can be when it is built as an instrument, not a window frame.", "https://github.com/eerrgin/light-stones-browser"],
-  ["OS Atlas", "Study · Python", "A map of Windows and Linux as they actually arrived: history, branches, and the first commands that still matter.", "https://github.com/eerrgin/OS-Atlas"],
-  ["Linux Lab", "Study · HTML", "The first terminal hour. Short instructions, two small examples, nothing borrowed from a course platform.", "https://github.com/eerrgin/ergin-linux-lab"],
-  ["Apex", "Study · HTML", "An offline mentor that grows its own way of teaching. Built for a student who is starting from an empty file.", "https://github.com/eerrgin/ergin-kaplan-apex"],
-  ["ELF Defteri", "Systems · C", "A defensive reading of an ELF header. It reports the stack's NX bit. It does not exploit anything.", "https://github.com/eerrgin/ergin-elf-defteri"],
-  ["Süreç Omurgası", "Systems · C++", "The spine of a Linux process, taken from /proc: resident memory, threads, and context switches. C++17, with tests.", "https://github.com/eerrgin/ergin-surec-omurgasi"],
-  ["Bellek Alanı", "Systems · C", "A fixed arena for a process that stays up overnight. Aligned, refuses to overflow, and proves it with tests.", "https://github.com/eerrgin/ergin-bellek-alani"],
-  ["Android Lab", "Systems · Python", "A small factory of producer, service, and consumer. Ring buffer, audit channel, and a query over the trace.", "https://github.com/eerrgin/ergin-android-lab"],
-  ["Kaplan Net", "Arcade · JavaScript", "Twenty original browser games set in a 2003 neighborhood internet cafe. The room is fiction. The code is his.", "https://github.com/eerrgin/ergin-kaplan-net"],
-  ["Nova Lab", "Security · HTML", "A cybersecurity classroom built as a lab bench, not a poster.", "https://github.com/eerrgin/nova-cybersecurity-lab"],
-  ["Defense Anatomy", "Security · TypeScript", "The shape of a defense, drawn so each layer can be pointed at and named.", "https://github.com/eerrgin/ergin-lab-savunma-anatomisi"],
-  ["ImageForge", "Media · Python", "A forge for images: local operations, no borrowed brand, a place to see what the pixels actually changed.", "https://github.com/eerrgin/ImageForge"],
-  ["Dramatic Code Route", "Study · C", "Independent C examples laid out as a route. Each commit is a step a student can walk.", "https://github.com/eerrgin/DramaticCodeRoute"],
-  ["Mathematics", "Study · HTML", "Mathematics set beside the programs that use it, so neither subject has to pretend the other is optional.", "https://github.com/eerrgin/mathematics-and-programming"],
-  ["Dev Toolkit", "CLI · Python", "A modular kit of command-line utilities. Pure Python, MIT, meant to be taken apart.", "https://github.com/eerrgin/dev-toolkit-monorepo"],
-  ["Ustalık", "CLI · Python", "The skeleton of that same kit, kept when the tools themselves were still a decision.", "https://github.com/eerrgin/ustalik-final"],
-  ["Laboratory Records", "Archive · Python", "Specimens, runs, instruments, bench notes. A record cabinet that uses only the standard library.", "https://github.com/eerrgin/ergin-benzersiz-laboratuvar-kayitlar"],
-  ["Event Archive", "Archive · Python", "Events, audit rows, and the pipe that ingests them. Pure Python.", "https://github.com/eerrgin/ergin-kayitlar"],
-  ["Note Vault", "Archive · TypeScript", "A one-person vault for notes. Not a product. A locked drawer with a clean key.", "https://github.com/eerrgin/ergin-kaplan-not-kasasi"],
-  ["Deep Project", "Study · Python", "A structured English room for a longer experiment. The work is filed so it can be continued, not admired once.", "https://github.com/eerrgin/ergin-kaplan-deep-project"],
-  ["Advanced Experiment", "Lab · HTML", "A public bench for a harder trial. The result is allowed to stay unfinished.", "https://github.com/eerrgin/ergin-kaplan-advanced-experiment"],
-  ["Code Analysis", "Study", "A close reading of code, kept for teaching and for the next person who has to change it.", "https://github.com/eerrgin/Kodlarin-Derin-Analizi"],
-  ["Linux, Told Plain", "Study", "History, distributions, and the commands that survive fashion. Public facts, written as a course of one's own.", "https://github.com/eerrgin/Linux-Temel-Kullanim-Tarihi"],
-  ["Windows, Told Plain", "Study", "The same plain telling, on the other side of the desk.", "https://github.com/eerrgin/Windows-Temel-Kullanim-Tarihi"],
-  ["Istanbul Cockpit", "Lab · JavaScript", "A cockpit laid over the city: instruments first, decoration nowhere.", "https://github.com/eerrgin/istanbul-cockpit"],
-  ["Aether Lab", "Lab · JavaScript", "An open room for an atmosphere that had not found its program yet.", "https://github.com/eerrgin/aether-lab"],
-  ["Sail Nova", "Lab · JavaScript", "A drift study under a made-up sky. Motion as the subject, not the decoration.", "https://github.com/eerrgin/sail-nova-xenon-drift"],
-  ["Project Channel", "Index", "A public channel where projects are announced in the order they became real.", "https://github.com/eerrgin/ergin-project-channel"],
-  ["Kaplan Lab", "Lab · HTML", "The workshop table itself. Experiments land here before they earn a name.", "https://github.com/eerrgin/erginkaplan_lab"],
-  ["Lab Extra", "Lab · HTML", "The overflow bench. Work that did not fit the first room and did not deserve to disappear.", "https://github.com/eerrgin/ergin-lab-extra"],
-  ["Personal site", "Web", "The front door, when the atelier is too large to be the introduction.", "https://eerrgin-github-io.vercel.app"]
-];
+  </footer>
 
-const title = document.getElementById("title");
-const note = document.getElementById("note");
-const kicker = document.getElementById("kicker");
-const open = document.getElementById("open");
-const pos = document.getElementById("pos");
-const total = document.getElementById("total");
-const list = document.getElementById("list");
-const none = document.getElementById("none");
-const q = document.getElementById("q");
-let current = 0;
+  <script>
+    const PROJECTS = [
+      {
+        name: "Link Guard",
+        category: "tool",
+        type: "CLI · JavaScript · CI",
+        status: "Geliştirici aracı",
+        description: "Web sayfalarını ve sitemap adreslerini tarar; bozuk bağlantıları, yönlendirme zincirlerini, döngüleri ve yavaş yanıtları raporlar. JSON çıktısı ve CI hata koduyla yayın öncesi kalite kapısı olarak kullanılabilir.",
+        repo: "https://github.com/eerrgin/link-guard"
+      },
+      {
+        name: "ImageForge",
+        category: "tool",
+        type: "Windows · Android · Python",
+        status: "İndirilebilir sürüm",
+        description: "Cihaz üzerinde çalışan görsel galerisi ve inceleme aracı. EXIF/GPS özeti, metadata temizlenmiş dışa aktarma ve benzer görsel araması sunar. Görselleri bir sunucuya yüklemez.",
+        repo: "https://github.com/eerrgin/ImageForge",
+        url: "https://github.com/eerrgin/ImageForge/releases/latest",
+        action: "Sürümleri ve indirmeleri gör"
+      },
+      {
+        name: "MycelForge",
+        category: "lab",
+        type: "TypeScript · CLI · Web",
+        status: "Araştırma aracı",
+        description: "Miselyum biyomalzemeleri için kullanım amacı, tarımsal atık girdileri ve deney koşullarından formül/protokol taslağı üretir. Model çıktıları tarama niteliğindedir; laboratuvar ölçümü veya sertifikasyon yerine geçmez.",
+        repo: "https://github.com/eerrgin/mycelforge",
+        url: "https://eerrgin.github.io/mycelforge/",
+        action: "Atölyeyi aç"
+      },
+      {
+        name: "Deep Project",
+        category: "system",
+        type: "Python · Algorithms · Storage",
+        status: "Mühendislik laboratuvarı",
+        description: "Graf algoritmaları ve labirent motorunu; eşzamanlılık, back-pressure, B-Tree, transaction, WAL ve kurtarma deneyleriyle bir araya getiren modüler yazılım mühendisliği laboratuvarı.",
+        repo: "https://github.com/eerrgin/ergin-kaplan-deep-project"
+      },
+      {
+        name: "Dev Toolkit Monorepo",
+        category: "tool",
+        type: "Python · Algorithms · CLI",
+        status: "Eğitim ve araç seti",
+        description: "Harici çalışma zamanı bağımlılığı olmadan geliştirici yardımcıları, algoritmalar, veri yapıları, örnekler ve testler sunan modüler Python deposu.",
+        repo: "https://github.com/eerrgin/dev-toolkit-monorepo"
+      },
+      {
+        name: "İstanbul Cockpit",
+        category: "lab",
+        type: "Web · Live data",
+        status: "Canlı web deneyi",
+        description: "İstanbul için hava durumu, hava kalitesi, UV, ay evresi, sismik kayıt ve ISS uzaklığını tek arayüzde gösteren atmosfer kokpiti. Navigasyon veya rota planlama aracı değildir.",
+        repo: "https://github.com/eerrgin/istanbul-cockpit",
+        url: "https://eerrgin.github.io/istanbul-cockpit/",
+        action: "Canlı kokpiti aç"
+      },
+      {
+        name: "ktrace-zero",
+        category: "system",
+        type: "Linux · eBPF · Rust",
+        status: "İleri seviye prototip",
+        description: "Linux eBPF sock_ops üzerinden TCP smoothed RTT örneklerini alır; BPF ring buffer, Rust histogramı ve io_uring ile yerel JSONL ölçüm kayıtları üretir. Çekirdek yetkileri ve uygun Linux ortamı gerektirir.",
+        repo: "https://github.com/eerrgin/ktrace-zero"
+      },
+      {
+        name: "VeilCheck",
+        category: "security",
+        type: "Python · Local-first",
+        status: "Savunma aracı",
+        description: "Yerel kod deposunda TLS doğrulamasının kapatılması, debug ayarı ve gizli anahtara benzeyen dizeler gibi işaretleri arar. Ağ isteği göndermez, kod çalıştırmaz ve bulguları varsayılan olarak maskeler.",
+        repo: "https://github.com/eerrgin/VeilCheck"
+      },
+      {
+        name: "GreySignal",
+        category: "security",
+        type: "Python · HTTP",
+        status: "Savunma aracı",
+        description: "Yetkili olduğun bir web adresine tek HTTP GET isteği göndererek yaygın tarayıcı güvenlik başlıklarını raporlar. Tarama, parola denemesi veya açık istismarı yapmaz.",
+        repo: "https://github.com/eerrgin/GreySignal"
+      },
+      {
+        name: "ReconX",
+        category: "security",
+        type: "Python · Reconnaissance",
+        status: "Yetkili test aracı",
+        description: "Yetkili güvenlik değerlendirmeleri için DNS, HTTP başlıkları, SSL/TLS ve isteğe bağlı port kontrolü modülleri sunar. Yalnızca sahibi olduğun veya yazılı test iznin bulunan sistemlerde kullanılmalıdır.",
+        repo: "https://github.com/eerrgin/ReconX-Web-Reconnaissance-Toolkit-"
+      },
+      {
+        name: "Local SQL Injection Lab",
+        category: "security",
+        type: "Python · Offline lab",
+        status: "Yerel eğitim laboratuvarı",
+        description: "Yapay ve yerel örneklerden oluşan SQL injection eğitim laboratuvarı ile ZIP paketini üretir. Gerçek web sitelerini veya uzak hedefleri taramaz.",
+        repo: "https://github.com/eerrgin/local-sqli-lab"
+      },
+      {
+        name: "Savunma Anatomisi",
+        category: "security",
+        type: "TypeScript · Web",
+        status: "Savunma eğitimi",
+        description: "Kimlik güvenliği, oltalama farkındalığı, cihaz ve tarayıcı ayarları, geliştirici pratikleri ve olay müdahalesini etkileşimli içeriklerle anlatan savunma odaklı eğitim alanı.",
+        repo: "https://github.com/eerrgin/ergin-lab-savunma-anatomisi"
+      },
+      {
+        name: "Ergin Linux Lab",
+        category: "learning",
+        type: "Linux · Bash · C · Python",
+        status: "15 modüllük eğitim",
+        description: "Kabuk, dosya sistemi, süreçler, systemd, depolama, ağ, paket güveni, otomasyon, sistem çağrıları, performans ve güvenli işletimi kapsayan uygulamalı Linux mühendisliği programı.",
+        repo: "https://github.com/eerrgin/ergin-linux-lab"
+      },
+      {
+        name: "Ergin Kaplan Device Lab",
+        category: "tool",
+        type: "Browser · WebGL · Diagnostics",
+        status: "Canlı web aracı",
+        description: "Tarayıcı üzerinden CPU iş yükü, WebGL performansı, ağ aktarımı, dokunmatik alan ve ekran piksel kontrolü sunar. Donanım sıcaklığı veya pil sağlığı ölçtüğünü iddia etmez.",
+        repo: "https://github.com/eerrgin/Windows-mobile-test",
+        url: "https://eerrgin.github.io/Windows-mobile-test/",
+        action: "Cihaz laboratuvarını aç"
+      },
+      {
+        name: "Casebreaker",
+        category: "learning",
+        type: "Browser · Interactive cases",
+        status: "Çevrimdışı eğitim",
+        description: "Sistemler, ağ, dağıtık yapılar, veritabanları, derleyiciler ve güvenlik gibi alanlarda öğrenciyi vaka dosyaları üzerinden düşündüren etkileşimli inceleme odası.",
+        repo: "https://github.com/eerrgin/casebreaker"
+      },
+      {
+        name: "Tigerk",
+        category: "learning",
+        type: "Python · Neural network",
+        status: "Eğitim deneyi",
+        description: "İleri besleme, sigmoid, geri yayılım ve ortalama kare hata hesaplarını saf Python ile görünür kılan küçük sinir ağı uygulaması. Genel amaçlı ML çerçevesi değildir.",
+        repo: "https://github.com/eerrgin/Tigerk"
+      },
+      {
+        name: "Ergin Kaplan Apex",
+        category: "learning",
+        type: "Browser · Offline mentor",
+        status: "Canlı web uygulaması",
+        description: "Harici dil modeli kullanmayan çevrimdışı kodlama öğrenme stüdyosu. KAP adlı küçük öğretim dilinin lexer, parser ve yorumlayıcısını; temel programlama müfredatıyla birleştirir.",
+        repo: "https://github.com/eerrgin/ergin-kaplan-apex",
+        url: "https://eerrgin.github.io/ergin-kaplan-apex/",
+        action: "Öğrenme stüdyosunu aç"
+      },
+      {
+        name: "OS-Atlas",
+        category: "learning",
+        type: "Operating systems · Research",
+        status: "Araştırma ve dokümantasyon",
+        description: "Windows, Linux, macOS, Android, iOS, BSD/Unix ve RTOS ailelerini mimari, güvenlik, performans ve kullanım senaryoları bakımından kaynak odaklı karşılaştıran atlas.",
+        repo: "https://github.com/eerrgin/OS-Atlas"
+      },
+      {
+        name: "Mathematics & Programming",
+        category: "learning",
+        type: "TR / EN · Interactive learning",
+        status: "Canlı öğrenme kaynağı",
+        description: "Matematik ile programlamanın farkını ve bağını temellerden algoritmalara kadar Türkçe ve İngilizce anlatan öğrenme kaynağı.",
+        repo: "https://github.com/eerrgin/mathematics-and-programming",
+        url: "https://eerrgin.github.io/mathematics-and-programming/",
+        action: "Öğrenme sayfasını aç"
+      },
+      {
+        name: "DramaticCodeRoute",
+        category: "learning",
+        type: "C · Git · Exercises",
+        status: "Eğitim deposu",
+        description: "C programlama dilini küçük, bağımsız ve adım adım ilerleyen özgün örneklerle çalışmak için hazırlanmış eğitim laboratuvarı. Git geçmişiyle öğrenme rotası kurar.",
+        repo: "https://github.com/eerrgin/DramaticCodeRoute"
+      },
+      {
+        name: "Ergin Kaplan Net · Kervan 2003",
+        category: "experiment",
+        type: "Browser games · JavaScript",
+        status: "24 mini oyun",
+        description: "2003 internet kafe atmosferinde tasarlanmış, tarayıcıda çalışan 24 özgün mini oyun. Görseller canvas üzerinde çizilir; sesler Web Audio API ile üretilir.",
+        repo: "https://github.com/eerrgin/ergin-kaplan-net",
+        url: "https://eerrgin.github.io/ergin-kaplan-net/",
+        action: "Oyun salonuna gir"
+      },
+      {
+        name: "Ergin DJ Lab",
+        category: "experiment",
+        type: "Web Audio · Dual deck",
+        status: "Tarayıcı ses stüdyosu",
+        description: "İki güverteli web DJ konsolu; EQ, crossfader, reverb, delay, filtreler ve görselleştirme sunar. Sesler tarayıcıda sentezlenir, harici parça veya sample yüklemez.",
+        repo: "https://github.com/eerrgin/ergin-dj-lab"
+      },
+      {
+        name: "Ergin DJ Studio",
+        category: "experiment",
+        type: "Web Audio · Synth mixer",
+        status: "Canlı web uygulaması",
+        description: "İki bağımsız sentez güvertesi, 12 ses stili, BPM eşleme, üç bant EQ, filtre, echo, reverb, loop ve miks kaydı sunan tarayıcı içi DJ konsolu.",
+        repo: "https://github.com/eerrgin/sail-nova-xenon-drift",
+        url: "https://eerrgin.github.io/sail-nova-xenon-drift/",
+        action: "DJ Studio'yu aç"
+      },
+      {
+        name: "Light Stones Browser",
+        category: "experiment",
+        type: "Browser interface · Research notes",
+        status: "Deneysel prototip",
+        description: "Adres/arama girişi olan deneysel tarayıcı başlangıç arayüzü ve kaynak, iddia, yorum ayrımını yerel olarak tutan Light Trace araştırma defteri. Bağımsız tarayıcı motoru değildir.",
+        repo: "https://github.com/eerrgin/light-stones-browser"
+      },
+      {
+        name: "QuietNote",
+        category: "experiment",
+        type: "Web Crypto · IndexedDB",
+        status: "Güvenlik incelemesi bekleyen deney",
+        description: "Tarayıcıda AES-256-GCM ve PBKDF2 ile şifreli yerel not saklama, vector clock ve sınırlı OT deneyi. Senkronizasyon sunucusu ve bağımsız güvenlik denetimi bulunmaz.",
+        repo: "https://github.com/eerrgin/ergin-kaplan-advanced-experiment"
+      },
+      {
+        name: "Ergin Kaplan Not Kasası",
+        category: "tool",
+        type: "Browser · Local encryption",
+        status: "Yerel not kasası",
+        description: "Tek kullanıcı için tarayıcıda şifreli not saklama deneyi. PBKDF2 türetimi, AES-256-GCM ve IndexedDB kullanır; çok cihazlı senkronizasyon hizmeti sunmaz.",
+        repo: "https://github.com/eerrgin/ergin-kaplan-not-kasasi"
+      },
+      {
+        name: "Ergin İz · Sistem İzleme",
+        category: "system",
+        type: "Python · C · Local telemetry",
+        status: "Eğitim prototipi",
+        description: "Olay üretimi, sınırlı halka tamponu, servis, yerel kayıt dosyası ve SQL tüketicisini gösteren sistem izleme prototipi. Depo adında Android geçse de Android uygulaması değildir.",
+        repo: "https://github.com/eerrgin/ergin-android-lab"
+      },
+      {
+        name: "ELF Defteri",
+        category: "system",
+        type: "C · Linux · Binary format",
+        status: "Salt okunur inceleme aracı",
+        description: "Verilen ELF dosyasının başlığını, mimarisini, endian bilgisini, giriş adresini ve GNU stack yürütme iznini salt okunur biçimde inceler. İstismar veya uzak tarama yapmaz.",
+        repo: "https://github.com/eerrgin/ergin-elf-defteri"
+      },
+      {
+        name: "Süreç Omurgası",
+        category: "system",
+        type: "C++ · Linux /proc",
+        status: "Sistem programlama deneyi",
+        description: "Linux /proc/<pid>/status üzerinden RSS belleği, iş parçacığı sayısı ve gönüllü/gönülsüz context switch sayaçlarını okur; ayrıştırıcıyı sabit örneklerle test eder.",
+        repo: "https://github.com/eerrgin/ergin-surec-omurgasi"
+      },
+      {
+        name: "Bellek Alanı",
+        category: "system",
+        type: "C · Memory management",
+        status: "Küçük sistem bileşeni",
+        description: "Hizalama, sabit kapasite, taşma reddi ve reset yaşam döngüsünü test eden sabit kapasiteli arena bellek ayırıcı örneği.",
+        repo: "https://github.com/eerrgin/ergin-bellek-alani"
+      },
+      {
+        name: "Ergin Lab · Mini Web Deneyleri",
+        category: "experiment",
+        type: "HTML · CSS · JavaScript",
+        status: "Öğrenme koleksiyonu",
+        description: "Taskflow görev listesi, dört işlem hesap makinesi, hava durumu arayüzü ve kronometre gibi küçük, frameworksüz web deneylerini bir araya getirir.",
+        repo: "https://github.com/eerrgin/ergin-lab-extra"
+      },
+      {
+        name: "Perpetual Calendar",
+        category: "tool",
+        type: "Browser · Calendar",
+        status: "Bağımsız statik uygulama",
+        description: "2026–2045 yılları için yerel tarih hesaplaması yapan, pazartesi başlangıçlı takvim ızgarası, ISO hafta numarası ve gün/yıl bilgisi sunan arayüz.",
+        repo: "https://github.com/eerrgin/erginkaplan_lab"
+      },
+      {
+        name: "Event Archive",
+        category: "archive",
+        type: "Python · Audit records",
+        status: "Kayıt altyapısı",
+        description: "Olay kayıtlarını alma, doğrulama, indeksleme, eklemeli saklama ve sorgulama aşamalarına ayıran standart kütüphane odaklı kayıt aracı.",
+        repo: "https://github.com/eerrgin/ergin-kayitlar"
+      },
+      {
+        name: "Bench Record Archive",
+        category: "archive",
+        type: "Python · Laboratory records",
+        status: "Lisansı ayrıca kontrol et",
+        description: "Numune, cihaz, deney koşusu, gözlem, reaktif, kalibrasyon ve teslim zinciri kayıtlarını düzenleyen laboratuvar defteri altyapısı. Depoda açık kaynak lisansı verilmediği belirtilmiştir.",
+        repo: "https://github.com/eerrgin/ergin-benzersiz-laboratuvar-kayitlar"
+      },
+      {
+        name: "Ergin Linux · Tarih ve Temeller",
+        category: "learning",
+        type: "Linux · Documentation",
+        status: "Eğitim arşivi",
+        description: "Linux tarihçesini, çekirdek ve dağıtım gelişimini, temel kullanım başlıklarını ve Windows ile karşılaştırmaları kaynak bağlantılarıyla anlatır.",
+        repo: "https://github.com/eerrgin/Linux-Temel-Kullanim-Tarihi"
+      },
+      {
+        name: "Windows · Tarih ve Temel Kullanım",
+        category: "learning",
+        type: "Windows · Documentation",
+        status: "Eğitim arşivi",
+        description: "Windows 1.0'dan Windows 11'e uzanan sürüm tarihçesini ve temel kullanım başlıklarını bağımsız eğitim dosyaları halinde toplar.",
+        repo: "https://github.com/eerrgin/Windows-Temel-Kullanim-Tarihi"
+      },
+      {
+        name: "Aether Lab",
+        category: "experiment",
+        type: "UI · Interaction prototype",
+        status: "Arayüz prototipi",
+        description: "Etkileşim durumları, durum geçişleri, görsel geri bildirim ve duyarlı arayüz hiyerarşisini incelemek için hazırlanmış küçük bir deneysel arayüz deposu.",
+        repo: "https://github.com/eerrgin/aether-lab"
+      }
+    ];
 
-function visible() {
-  const needle = q.value.trim().toLowerCase();
-  return ARCHIVES.map((row, index) => ({ row, index })).filter(({ row }) => {
-    if (!needle) return true;
-    return (row[0] + " " + row[1] + " " + row[2]).toLowerCase().includes(needle);
-  });
-}
+    const categoryLabels = {
+      tool: "Yazılım araçları",
+      system: "Sistem mühendisliği",
+      security: "Güvenlik",
+      learning: "Eğitim ve dokümantasyon",
+      lab: "Araştırma laboratuvarı",
+      experiment: "Deneysel uygulama",
+      archive: "Kayıt ve arşiv"
+    };
 
-function show(index) {
-  current = index;
-  const row = ARCHIVES[index];
-  title.textContent = row[0];
-  kicker.textContent = row[1];
-  note.textContent = row[2];
-  open.href = row[3];
-  pos.textContent = String(index + 1).padStart(2, "0");
-  for (const button of list.querySelectorAll("button.row")) {
-    button.setAttribute("aria-current", button.dataset.index === String(index) ? "true" : "false");
-  }
-}
+    const grid = document.getElementById("project-grid");
+    const empty = document.getElementById("empty-state");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("result-count");
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    let activeFilter = "all";
 
-function paint() {
-  const rows = visible();
-  total.textContent = String(ARCHIVES.length).padStart(2, "0");
-  list.replaceChildren();
-  none.hidden = rows.length !== 0;
-  for (const { row, index } of rows) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "row";
-    button.dataset.index = String(index);
-    button.setAttribute("role", "option");
-    const num = document.createElement("small");
-    num.textContent = String(index + 1).padStart(2, "0");
-    const name = document.createElement("strong");
-    name.textContent = row[0];
-    const kind = document.createElement("em");
-    kind.textContent = row[1].split("·")[0].trim();
-    button.append(num, name, kind);
-    button.addEventListener("click", () => show(index));
-    list.appendChild(button);
-  }
-  if (!rows.some(({ index }) => index === current) && rows[0]) show(rows[0].index);
-  else show(current);
-}
+    function makeLink(label, href, className) {
+      const a = document.createElement("a");
+      a.textContent = label;
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      if (className) a.className = className;
+      return a;
+    }
 
-document.getElementById("next").addEventListener("click", () => {
-  const rows = visible();
-  const at = rows.findIndex(({ index }) => index === current);
-  const next = rows[(at + 1) % rows.length];
-  if (next) show(next.index);
-});
-document.getElementById("prev").addEventListener("click", () => {
-  const rows = visible();
-  const at = rows.findIndex(({ index }) => index === current);
-  const prev = rows[(at - 1 + rows.length) % rows.length];
-  if (prev) show(prev.index);
-});
-q.addEventListener("input", paint);
-addEventListener("keydown", (event) => {
-  if (event.target === q) return;
-  if (event.key === "ArrowDown" || event.key === "j") { event.preventDefault(); document.getElementById("next").click(); }
-  if (event.key === "ArrowUp" || event.key === "k") { event.preventDefault(); document.getElementById("prev").click(); }
-  if (event.key === "Enter") open.click();
-});
-paint();
+    function renderProjects() {
+      const query = search.value.trim().toLocaleLowerCase("tr-TR");
+      const matches = PROJECTS.filter(project => {
+        const categoryMatch = activeFilter === "all" || project.category === activeFilter;
+        const haystack = [
+          project.name, project.type, project.status,
+          categoryLabels[project.category], project.description
+        ].join(" ").toLocaleLowerCase("tr-TR");
+        return categoryMatch && (!query || haystack.includes(query));
+      });
 
-const canvas = document.getElementById("field");
-const ctx = canvas.getContext("2d");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let w = 0, h = 0, dpr = 1, t = 0;
-let ax = 0.72, ay = 0.38, tx = ax, ty = ay;
+      grid.replaceChildren();
+      resultCount.textContent = String(matches.length);
+      empty.style.display = matches.length ? "none" : "block";
 
-function resize() {
-  dpr = Math.min(devicePixelRatio || 1, 2);
-  w = innerWidth; h = innerHeight;
-  canvas.width = Math.floor(w * dpr);
-  canvas.height = Math.floor(h * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
+      matches.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "project";
 
-function frame() {
-  if (!reduced) requestAnimationFrame(frame);
-  t += 0.006;
-  ax += (tx - ax) * 0.06;
-  ay += (ty - ay) * 0.06;
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#07080c";
-  ctx.fillRect(0, 0, w, h);
+        const top = document.createElement("div");
+        top.className = "project-top";
 
-  const sweep = ((t * 28) % (h + 180)) - 90;
-  const band = ctx.createLinearGradient(0, sweep, 0, sweep + 90);
-  band.addColorStop(0, "rgba(255,77,28,0)");
-  band.addColorStop(0.5, "rgba(255,77,28,0.09)");
-  band.addColorStop(1, "rgba(255,77,28,0)");
-  ctx.fillStyle = band;
-  ctx.fillRect(0, sweep, w, 90);
+        const number = document.createElement("span");
+        number.className = "project-number";
+        number.textContent = String(PROJECTS.indexOf(project) + 1).padStart(2, "0");
 
-  const cx = ax * w, cy = ay * h, radius = Math.max(w, h) * 0.28;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-  ctx.clip();
-  ctx.strokeStyle = "rgba(244,241,234,0.16)";
-  ctx.lineWidth = 1;
-  const shift = (t * 24) % 36;
-  for (let i = -h; i < w + h; i += 18) {
-    ctx.beginPath();
-    ctx.moveTo(i + shift, 0);
-    ctx.lineTo(i + shift - h, h);
-    ctx.stroke();
-  }
-  ctx.restore();
+        const type = document.createElement("span");
+        type.className = "project-type";
+        type.textContent = categoryLabels[project.category];
 
-  ctx.strokeStyle = "rgba(255,77,28,0.55)";
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, t % (Math.PI * 2), t % (Math.PI * 2) + 0.9);
-  ctx.stroke();
+        top.append(number, type);
 
-  ctx.font = "12px Outfit, sans-serif";
-  ctx.fillStyle = "rgba(244,241,234,0.28)";
-  ctx.fillText(String(Math.floor(t * 100)).padStart(5, "0"), 24, h - 28);
-}
+        const title = document.createElement("h3");
+        title.textContent = project.name;
 
-addEventListener("resize", resize);
-addEventListener("pointermove", (event) => {
-  tx = event.clientX / Math.max(w, 1);
-  ty = event.clientY / Math.max(h, 1);
-}, { passive: true });
-resize();
-if (!reduced) requestAnimationFrame(frame);
-else frame();
-</script>
+        const tech = document.createElement("div");
+        tech.style.cssText = "color:#83a1c6;font-size:10px;letter-spacing:.06em;margin:-2px 0 10px;";
+        tech.textContent = project.type;
+
+        const description = document.createElement("p");
+        description.textContent = project.description;
+
+        const bottom = document.createElement("div");
+        bottom.className = "project-bottom";
+
+        const status = document.createElement("span");
+        status.className = "project-status";
+        status.textContent = project.status;
+
+        const links = document.createElement("div");
+        links.className = "project-links";
+
+        if (project.url) {
+          links.append(makeLink(project.action || "Projeyi aç", project.url));
+        }
+        links.append(makeLink("Kaynak kod ↗", project.repo, "repo-link"));
+
+        bottom.append(status, links);
+        card.append(top, title, tech, description, bottom);
+        grid.append(card);
+      });
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        renderProjects();
+      });
+    });
+
+    search.addEventListener("input", renderProjects);
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    renderProjects();
+  </script>
 </body>
 </html>
