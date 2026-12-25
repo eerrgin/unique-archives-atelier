@@ -37,14 +37,11 @@ Katalog, index.html dosyasının içindeki PROJECTS veri dizisinden beslenir. Ye
 
 Canlı bağlantısı olmayan bir projeye tahmini Pages adresi ekleme. Sadece README veya planı bulunan bir çalışma için tamamlanmış ürün iddiasında bulunma.
 
-## Editoryal ve sahiplik ilkeleri
+## Ergin Kaplan'ın üretim çizgisi
 
-- Proje sahipliği, depo ve dosya geçmişiyle uyumlu şekilde gösterilir.
-- Başka geliştiricilerin depolarından alınmış fork'lar Ergin Kaplan'ın özgün üretimi olarak listelenmez.
-- Özel depolar ve içeriği belirsiz/boş test depoları kamuya açık kataloğa eklenmez.
-- Güvenlik araçlarının yetki sınırları açıklanır; yalnızca izinli sistemlerde kullanılmaları gerektiği belirtilir.
-- Lisans belirtilmeyen depolar için yeniden kullanım izni varmış gibi davranılmaz.
-- Performans, güvenlik ve bilimsel doğruluk iddiaları README'de açıklanmayan ölçüde büyütülmez.
+Ergin Kaplan'ın çalışma yaklaşımı; teknik merakı somut araçlara, araştırma sorularını sınanabilir deneylere ve fikirleri çalışan yazılım sistemlerine dönüştürmeye dayanır.
+
+Projeler farklı disiplinlerde ilerlese de ortak noktaları; problemi anlamak, çözümü tasarlamak, uygulamak ve geliştirilebilir bir yapı bırakmaktır. Katalogdaki açıklamalar her çalışmanın amacı ve teknik kapsamı temel alınarak hazırlanır.
 
 ## Teknik tasarım
 
