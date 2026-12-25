@@ -491,6 +491,193 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+
+    /* Atelier refresh: preserve the archive's content, deepen its nocturnal identity. */
+    :root {
+      --bg: #070b15;
+      --panel: rgba(13, 21, 39, .86);
+      --panel-strong: #101b30;
+      --line: rgba(153, 180, 225, .18);
+      --cyan: #83e8e2;
+      --blue: #91adff;
+      --violet: #b5a0ff;
+      --radius: 24px;
+    }
+    html { scroll-padding-top: 22px; }
+    body {
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(74, 105, 190, .22), transparent 38rem),
+        radial-gradient(ellipse at 92% 24%, rgba(65, 205, 197, .11), transparent 34rem),
+        radial-gradient(ellipse at 50% 86%, rgba(132, 100, 206, .10), transparent 46rem),
+        linear-gradient(180deg, #080d19 0%, #0a1222 52%, #080d18 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      opacity: .23;
+      background-size: 68px 68px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    .topbar {
+      position: relative;
+      min-height: 78px;
+      border-bottom-color: rgba(131, 232, 226, .17);
+    }
+    .brand-mark {
+      box-shadow: 0 0 28px rgba(114, 228, 225, .10), inset 0 0 18px rgba(114, 228, 225, .08);
+    }
+    .hero { padding-top: 96px; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: 4%;
+      top: 5%;
+      border: 1px solid rgba(145, 173, 255, .08);
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 0 34px rgba(145,173,255,.018), 0 0 0 70px rgba(145,173,255,.012);
+    }
+    h1 { text-wrap: balance; }
+    .identity-panel {
+      border-color: rgba(131, 232, 226, .23);
+      box-shadow: 0 28px 90px rgba(0,0,0,.28), 0 0 50px rgba(86,132,210,.08);
+      backdrop-filter: blur(16px);
+    }
+    .feature {
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(131,232,226,.08), transparent 55%),
+        linear-gradient(145deg, rgba(19,30,52,.92), rgba(10,16,30,.92));
+      box-shadow: 0 15px 45px rgba(0,0,0,.12);
+    }
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(131,232,226,.55);
+      box-shadow: 0 20px 55px rgba(0,0,0,.22), 0 0 28px rgba(131,232,226,.06);
+    }
+    .catalog { scroll-margin-top: 22px; }
+    .toolbar {
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border-color: rgba(131,232,226,.18);
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(16,26,46,.94), rgba(9,15,28,.94));
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+    }
+    .filters {
+      min-width: 0;
+      max-width: 100%;
+      gap: 7px;
+    }
+    .filter {
+      min-height: 38px;
+      border-color: rgba(159,181,219,.08);
+      white-space: nowrap;
+    }
+    .filter[aria-pressed="true"] {
+      color: #07141b;
+      border-color: transparent;
+      background: linear-gradient(110deg, var(--cyan), #a9e8d5);
+      box-shadow: 0 7px 22px rgba(114,228,225,.13);
+    }
+    .search-wrap {
+      display: block;
+      flex: 1 1 100%;
+      min-width: 0;
+      max-width: none;
+      margin-top: 2px;
+    }
+    .search-wrap::before { top: 6px; }
+    #search {
+      height: 48px;
+      border-radius: 13px;
+      border-color: rgba(159,181,219,.17);
+      background: rgba(4,9,18,.68);
+      font-size: 13px;
+    }
+    #search:focus {
+      border-color: rgba(131,232,226,.65);
+      box-shadow: 0 0 0 4px rgba(131,232,226,.08);
+    }
+    .catalog-meta {
+      margin-top: 20px;
+      letter-spacing: .13em;
+    }
+    .project {
+      min-height: 260px;
+      border-radius: 21px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(124,168,255,.07), transparent 58%),
+        linear-gradient(150deg, rgba(18,29,50,.91), rgba(9,15,28,.94));
+      box-shadow: 0 13px 38px rgba(0,0,0,.16);
+    }
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: rgba(131,232,226,.38);
+      box-shadow: 0 22px 55px rgba(0,0,0,.22);
+    }
+    .project h3 { text-wrap: balance; }
+    .principles {
+      border-color: rgba(181,160,255,.18);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(181,160,255,.08), transparent 48%),
+        linear-gradient(110deg, rgba(20,31,53,.88), rgba(10,16,29,.92));
+    }
+    .footer { border-top-color: rgba(131,232,226,.16); }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .topbar { min-height: 68px; }
+      .nav { gap: 10px; }
+      .nav a { font-size: 9px; }
+      .hero { padding: 58px 0 43px; gap: 25px; }
+      .hero::before { width: 230px; height: 230px; right: -8%; top: 1%; }
+      .feature-strip { gap: 11px; margin-bottom: 48px; }
+      .feature { min-height: 132px; padding: 19px; }
+      .catalog { padding-bottom: 58px; }
+      .toolbar { padding: 13px; gap: 12px; }
+      .filters {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+        max-width: 100%;
+        padding: 2px 2px 9px;
+        scrollbar-width: thin;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter { flex: 0 0 auto; min-height: 36px; padding: 8px 11px; }
+      .search-wrap { flex: 0 0 100%; width: 100%; margin: 0; }
+      #search { height: 48px; }
+      .catalog-meta { align-items: flex-start; font-size: 9px; }
+      .catalog-meta span:last-child { text-align: right; }
+      .project { min-height: 0; padding: 19px; }
+      .project-bottom { align-items: flex-start; }
+      .project-links { gap: 13px; }
+      .principles { margin-bottom: 55px; }
+      .footer { align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 12px 16px; }
+    }
+    @media (max-width: 380px) {
+      .brand-copy small { letter-spacing: .1em; }
+      .nav { gap: 7px; }
+      .nav a { font-size: 8px; }
+      .catalog-meta { letter-spacing: .06em; }
+    }
   </style>
 </head>
 <body>
@@ -578,8 +765,8 @@
           <button class="filter" type="button" data-filter="archive" aria-pressed="false">Arşiv</button>
         </div>
         <label class="search-wrap">
-          <span class="skip-link">Projelerde ara</span>
-          <input id="search" type="search" placeholder="Proje, teknoloji veya konu ara…" autocomplete="off">
+          <span class="sr-only" id="search-label">Projelerde ara</span>
+          <input id="search" type="search" aria-labelledby="search-label" placeholder="Proje, teknoloji veya konu ara…" autocomplete="off">
         </label>
       </div>
 
